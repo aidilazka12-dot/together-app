@@ -1,0 +1,289 @@
+@import "tailwindcss";
+:root {
+  --bg: #edf3ee;
+  --card: #fff;
+  --ink: #24483a;
+  --muted: #506d5c;
+  --accent: #376b4c;
+  --border: #cbdccf;
+  --selected: #dcece0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14221b;
+  --card: #23372b;
+  --ink: #eef7f0;
+  --muted: #bed3c4;
+  --accent: #a6d5b3;
+  --border: #4c6656;
+  --selected: #365642;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --bg: #14221b;
+    --card: #23372b;
+    --ink: #eef7f0;
+    --muted: #bed3c4;
+    --accent: #a6d5b3;
+    --border: #4c6656;
+    --selected: #365642;
+  }
+}
+body {
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 0 4% 120px;
+}
+header,
+main,
+nav {
+  max-width: 960px;
+  margin: auto;
+}
+header,
+a,
+button,
+h2,
+.row,
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  height: 84px;
+}
+.brand {
+  font-size: 27px;
+  font-weight: 780;
+  letter-spacing: -1.4px;
+}
+.brand img {
+  border-radius: 12px;
+}
+a,
+button,
+select,
+input {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+.avatar {
+  border-radius: 50%;
+  background: var(--selected);
+  width: 34px;
+  line-height: 34px;
+}
+main,
+.pair {
+  display: grid;
+  gap: 18px;
+}
+.hero {
+  background:
+    linear-gradient(100deg, var(--selected), transparent),
+    url(/hills.svg) right bottom/auto 100% no-repeat,
+    var(--selected);
+  padding: 36px;
+  border-radius: 26px;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+section,
+nav {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 91%, transparent);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 5px 18px #18372006;
+}
+h2 {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.45px;
+  margin-bottom: 10px;
+}
+svg {
+  color: var(--accent);
+  stroke-width: 1.85;
+}
+h2 a {
+  font-size: 14px;
+  color: var(--accent);
+}
+.ringChart {
+  width: 82px;
+  padding: 7px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color, var(--accent)) var(--rate),
+    var(--selected) 0
+  );
+  margin: 0 auto 9px;
+}
+:nth-child(2) > .ringChart {
+  --color: #cd8c60;
+}
+:nth-child(3) > .ringChart {
+  --color: #8295bd;
+}
+strong {
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.actions a,
+.choices button,
+select,
+input {
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+.actions a {
+  justify-content: start;
+  min-height: 64px;
+}
+.actions span {
+  background: var(--selected);
+  border-radius: 13px;
+  padding: 9px;
+}
+.actions a:nth-child(2) span {
+  background: #ffead7;
+}
+.actions a:nth-child(3) span {
+  background: #dde7fc;
+}
+.actions a:nth-child(4) span {
+  background: #ece2f4;
+}
+.actions svg {
+  color: #305541;
+}
+.row {
+  min-height: 50px;
+  font-weight: 550;
+}
+.row + .row {
+  border-top: 1px solid var(--border);
+}
+nav {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 3%;
+  right: 3%;
+  max-width: 620px;
+  display: flex;
+  padding: 6px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 6px 28px #1638241f;
+}
+nav a {
+  flex: 1;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 3px;
+  color: var(--muted);
+  padding: 8px 0;
+  border-radius: 18px;
+}
+.active,
+button[aria-pressed="true"],
+.actions a:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+.choices {
+  margin: 14px 0 24px;
+}
+.choices button {
+  flex: 1;
+}
+@media (min-width: 800px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 799px) {
+  header {
+    height: 72px;
+  }
+  .hero {
+    padding: 24px 16px;
+    background-size:
+      100%,
+      auto 80%;
+    background-image:
+      linear-gradient(90deg, var(--selected) 33%, transparent 75%),
+      url(/hills.svg);
+  }
+  section {
+    padding: 16px;
+  }
+  main,
+  .pair {
+    gap: 12px;
+  }
+  .actions {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+  .actions a {
+    background: none;
+    flex-direction: column;
+    text-align: center;
+    padding: 0;
+    font-size: 13px;
+  }
+  .actions span {
+    padding: 13px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .ringChart {
+    width: 72px;
+  }
+  nav a {
+    font-size: 11px;
+  }
+  small {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+}
+.actions a:first-child svg {
+  color: var(--accent);
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
