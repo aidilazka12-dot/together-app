@@ -1,0 +1,3 @@
+# Together engineering
+
+Inspect Git status and read docs before editing. Stay within V0.8.0 until approval. Preserve Sage Glass, bilingual dictionaries and 44px controls. Keep React components small, TypeScript strict and repository implementations separate from views. Guard samples and UAT with the __DEMO__ build flag and verify production isolation. Never add secrets, private caches, client-only authorization or live integrations to this foundation. Avoid unrelated repositories, automatic merges and deployment. Run the README checks and git diff --check. Report unexecuted checks as NOT VERIFIED and keep prototype results separate.
